@@ -1,0 +1,162 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 29 de nov. de 2026, 19:11:19
+    Author     : Evelyn
+*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #243247;
+}
+
+header {
+    background-color: #18334f;
+    color: white;
+    padding: 20px 30px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 25px;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px #00000015;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.clientes {
+    grid-row: span 2;
+}
+
+.agendamentos {
+    grid-column: span 2;
+}
+
+h2 {
+    margin-top: 0;
+    color: #18334f;
+    font-size: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccd5df;
+    border-radius: 5px;
+    background-color: white;
+}
+
+button {
+    background-color: #2463a0;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #18334f;
+}
+
+button[value="excluir"] {
+    background-color: #b83e3e;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #dddddd;
+}
+
+th {
+    background-color: #e9eef5;
+}
+
+tbody tr:hover {
+    background-color: #e5effa;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .clientes {
+        grid-row: auto;
+    }
+
+    .agendamentos {
+        grid-column: auto;
+    }
+}
+
+    .botoesClientes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .botoesClientes button {
+        flex: 1;
+    }
+
+    button[value="atualizar"] {
+        background-color: #b17b24;
+    }
+
+    button[value="atualizar"]:hover {
+        background-color: #916019;
+    }
+
+    button[value="excluir"] {
+        background-color: #b83e3e;
+    }
+
+    button[type="reset"] {
+        background-color: #64748b;
+    }
+
+    input[readonly] {
+        background-color: #e9eef5;
+        cursor: default;
+    }
+
+    .linhaSelecionada {
+        background-color: #dceafb;
+    }
+

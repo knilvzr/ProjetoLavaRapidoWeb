@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Lava-Rápido</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Sistema Lava-Rápido</h1>
+        <p>Sistema de gerenciamento</p>
+    </header>
+
+    <main>
+
+    <section class="clientes">
+
+        <h2>Gerenciamento de clientes</h2>
+
+        <table id="tabelaClientes">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaClientes">
+            </tbody>
+
+        </table>
+
+        <form action="ClienteServlet" method="post">
+
+            <label>ID:</label>
+            <input type="text" name="id" id="idCliente" readonly>
+
+            <label>Nome:</label>
+            <input type="text" name="nome" id="nomeCliente" required>
+
+            <label>CPF:</label>
+            <input type="text" name="cpf" id="cpfCliente" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" id="emailCliente" required>
+
+            <label>Telefone:</label>
+            <input type="text" name="telefone" id="telefoneCliente" required>
+
+            <div class="botoesClientes">
+
+                <button type="button" onclick="cadastrarCliente()">
+                    Inserir
+                </button>
+
+               <button type="button" onclick="atualizarCliente()">
+                Atualizar
+                </button>
+
+                <button type="button" onclick="excluirCliente()">
+                    Excluir
+                </button>
+
+                <button type="button" onclick="limparCamposCliente()">
+                    Limpar
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+      
+
+        <section class="servicos">
+
+            <h2>Cadastrar serviço</h2>
+
+            <form onsubmit="return false;">
+
+                <label>Nome:</label>
+                <input type="text" name="nome" id="nomeServico" required>
+
+                <label>Descrição:</label>
+                <input type="text" name="descricao" id="descricaoServico" required>
+
+                <label>Preço:</label>
+                <input type="number" name="preco" id="precoServico"
+                       step="0.01" min="0" required>
+
+               <button type="button" onclick="cadastrarServico()">
+                    Cadastrar
+                </button>
+
+            </form>
+
+        </section>
+
+
+        
+
+        <section class="veiculos">
+
+            <h2>Cadastrar veículo</h2>
+
+            <form onsubmit="return false;">
+
+                <label>Placa:</label>
+                <<input type="text" name="placa" id="placaVeiculo"
+                       maxlength="7" required>
+
+                <label>Proprietário:</label>
+
+                <select name="idCliente" id="proprietario" required>
+                    <option value="">Selecione um cliente</option>
+                </select>
+
+                <label>Tipo de veículo:</label>
+
+                <select name="tipo" id="tipoVeiculo" required>
+                    <option value="">Selecione um tipo</option>
+                    <option value="carroM">Carro médio</option>
+                    <option value="carroG">Carro grande</option>
+                    <option value="moto">Moto</option>
+                </select>
+
+                <button type="button" onclick="cadastrarVeiculo()">
+                    Cadastrar
+                </button>
+
+            </form>
+
+        </section>
+
+
+       
+
+        <section class="agendamentos">
+
+            <h2>Gerenciamento de agendamentos</h2>
+
+            <form onsubmit="return false;">
+
+                <label>Cliente:</label>
+                <select name="idCliente" id="clienteAgenda" onchange="carregarVeiculos()" required>
+                    <option value="">Selecione um cliente</option>
+                </select>
+
+                <label>Tipo de serviço:</label>
+                <select name="servico" id="servicoAgenda" required>
+                    <option value="">Selecione</option>
+                </select>
+
+                <label>Data:</label>
+                <input type="date" name="data" id="dataAgenda" onchange="carregarHorarios()" required>
+
+                <label>Horário:</label>
+                <select name="horario" id="horarioAgenda" required>
+                    <option value="">Selecione</option>
+                </select>
+
+                <label>Veículo:</label>
+                <select name="placa" id="veiculoAgenda" required>
+                    <option value="">Selecione um veículo</option>
+                </select>
+
+                <button type="button" onclick="agendar()">
+                    Agendar
+                </button>
+                  
+
+            </form>
+
+            <table id="tabelaAgendamentos">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Horário</th>
+                        <th>Cliente</th>
+                        <th>Tipo de serviço</th>
+                        <th>Status</th>
+                        <th>Veículo</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaAgendamentos">
+                </tbody>
+
+            </table>
+
+            <form onsubmit="return false;">
+
+                <label>ID do agendamento:</label>
+                <input type="number" name="id" id="idAgendamento" readonly required>
+
+                <label>Status:</label>
+                <select name="status" id="statusAgenda" required>
+                    <option value="concluido">Concluído</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+
+                <button type="button" onclick="alterarStatus()">
+                    Alterar status
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+<script src="script.js"></script>
+</body>
+
+</html>
